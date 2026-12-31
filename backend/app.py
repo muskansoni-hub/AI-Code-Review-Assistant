@@ -7,6 +7,11 @@ from config import Config
 from extensions import db, jwt
 from routes.auth_routes import auth_bp
 
+from models.user import User
+from models.project import Project
+from models.review import Review
+from models.review_finding import ReviewFinding
+
 def create_app():
     app = Flask(__name__)
 
@@ -15,6 +20,9 @@ def create_app():
     CORS(app)
 
     db.init_app(app)
+    with app.app_context():
+      db.create_all()
+
     jwt.init_app(app)
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(analysis_bp, url_prefix="/api")
