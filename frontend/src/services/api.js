@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://127.0.0.1:5000/api",
+  baseURL: "https://ai-code-review-assistant-sl1j.onrender.com/api",
   headers: {
     "Content-Type": "application/json",
   },
